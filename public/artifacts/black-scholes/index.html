@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Black–Scholes Calculator</title>
+<style>
+  :root { --bg:#F7F6FA; --card:#fff; --ink:#262433; --muted:#676477; --v:#8f78d4; --l:#C8B9ED; --b:#9fc1ea; --p:#d9a6dc; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); }
+  main { max-width: 1040px; margin: 0 auto; padding: 24px 16px 40px; }
+  h1 { font-weight: 600; font-size: clamp(1.4rem, 3vw, 2rem); margin: 0 0 4px; letter-spacing: -0.02em; }
+  .sub { color: var(--muted); margin: 0 0 20px; font-size: .95rem; }
+  .eq { font-family: Georgia, serif; font-style: italic; }
+  .grid { display: grid; grid-template-columns: 280px 1fr; gap: 16px; }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border-radius: 18px; padding: 18px; box-shadow: 0 1px 0 rgba(38,36,51,.04), 0 10px 30px -18px rgba(38,36,51,.25); }
+  label { display: block; font-size: .8rem; color: var(--muted); margin: 12px 0 4px; }
+  label b { color: var(--ink); font-weight: 600; float: right; font-variant-numeric: tabular-nums; }
+  input[type=range] { width: 100%; accent-color: var(--v); }
+  .prices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .price { border-radius: 14px; padding: 14px; }
+  .price span { font-size: .78rem; color: var(--muted); display:block; }
+  .price strong { font-size: 1.7rem; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+  .call { background: #efeafb; } .put { background: #eaf2fc; }
+  table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: .88rem; font-variant-numeric: tabular-nums; }
+  th, td { text-align: right; padding: 7px 6px; border-bottom: 1px solid #eeecf3; }
+  th:first-child, td:first-child { text-align: left; color: var(--muted); font-weight: 500; }
+  svg { width: 100%; height: 240px; margin-top: 14px; display:block; }
+  .legend { font-size: .78rem; color: var(--muted); display:flex; gap: 14px; margin-top: 6px; }
+  .legend i { display:inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 5px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Black–Scholes Options Calculator</h1>
+  <p class="sub"><span class="eq">C = S·N(d₁) − K·e<sup>−rT</sup>·N(d₂)</span>, &nbsp; <span class="eq">d₁ = [ln(S/K) + (r + σ²/2)T] / σ√T</span>, &nbsp; <span class="eq">d₂ = d₁ − σ√T</span></p>
+  <div class="grid">
+    <section class="card" aria-label="Inputs">
+      <label for="S">Spot price S <b id="Sv"></b></label><input id="S" type="range" min="10" max="300" step="1" value="100" />
+      <label for="K">Strike K <b id="Kv"></b></label><input id="K" type="range" min="10" max="300" step="1" value="105" />
+      <label for="T">Time to expiry T (years) <b id="Tv"></b></label><input id="T" type="range" min="0.02" max="3" step="0.01" value="0.5" />
+      <label for="r">Risk-free rate r <b id="rv"></b></label><input id="r" type="range" min="0" max="0.25" step="0.0025" value="0.05" />
+      <label for="sig">Volatility σ <b id="sigv"></b></label><input id="sig" type="range" min="0.05" max="1" step="0.01" value="0.3" />
+    </section>
+    <section class="card" aria-label="Results">
+      <div class="prices">
+        <div class="price call"><span>Call value</span><strong id="call">–</strong></div>
+        <div class="price put"><span>Put value</span><strong id="put">–</strong></div>
+      </div>
+      <table aria-label="Greeks">
+        <thead><tr><th>Greek</th><th>Call</th><th>Put</th></tr></thead>
+        <tbody id="greeks"></tbody>
+      </table>
+      <svg id="chart" viewBox="0 0 600 240" preserveAspectRatio="none" role="img" aria-label="Option value against spot price"></svg>
+      <div class="legend"><span><i style="background:var(--v)"></i>Call value</span><span><i style="background:var(--b)"></i>Put value</span><span><i style="background:#262433"></i>Current S</span></div>
+    </section>
+  </div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+// Abramowitz–Stegun approximation of the standard normal CDF
+function N(x){ const t=1/(1+0.2316419*Math.abs(x)); const d=0.3989423*Math.exp(-x*x/2); const p=d*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274)))); return x>0?1-p:p; }
+const n = x => Math.exp(-x*x/2)/Math.sqrt(2*Math.PI);
+function bs(S,K,T,r,s){ const sq=s*Math.sqrt(T), d1=(Math.log(S/K)+(r+s*s/2)*T)/sq, d2=d1-sq, disc=Math.exp(-r*T);
+  return { d1, d2, call:S*N(d1)-K*disc*N(d2), put:K*disc*N(-d2)-S*N(-d1),
+    dC:N(d1), dP:N(d1)-1, gamma:n(d1)/(S*sq), vega:S*n(d1)*Math.sqrt(T)/100,
+    thC:(-S*n(d1)*s/(2*Math.sqrt(T))-r*K*disc*N(d2))/365, thP:(-S*n(d1)*s/(2*Math.sqrt(T))+r*K*disc*N(-d2))/365,
+    rhoC:K*T*disc*N(d2)/100, rhoP:-K*T*disc*N(-d2)/100 }; }
+function update(){
+  const S=+$('S').value,K=+$('K').value,T=+$('T').value,r=+$('r').value,s=+$('sig').value;
+  $('Sv').textContent=S; $('Kv').textContent=K; $('Tv').textContent=T.toFixed(2); $('rv').textContent=(r*100).toFixed(2)+'%'; $('sigv').textContent=(s*100).toFixed(0)+'%';
+  const o=bs(S,K,T,r,s);
+  $('call').textContent=o.call.toFixed(2); $('put').textContent=o.put.toFixed(2);
+  const rows=[['Delta Δ',o.dC,o.dP],['Gamma Γ',o.gamma,o.gamma],['Vega ν (per 1%)',o.vega,o.vega],['Theta Θ (per day)',o.thC,o.thP],['Rho ρ (per 1%)',o.rhoC,o.rhoP],['d₁ / d₂',o.d1,o.d2]];
+  $('greeks').innerHTML=rows.map(([k,a,b])=>`<tr><td>${k}</td><td>${a.toFixed(4)}</td><td>${b.toFixed(4)}</td></tr>`).join('');
+  const lo=Math.max(1,K*0.3), hi=K*1.7, pts=80, xs=[...Array(pts+1)].map((_,i)=>lo+(hi-lo)*i/pts);
+  const cs=xs.map(x=>bs(x,K,T,r,s).call), ps=xs.map(x=>bs(x,K,T,r,s).put), ymax=Math.max(...cs,...ps)*1.05;
+  const X=x=>20+560*(x-lo)/(hi-lo), Y=y=>225-205*y/ymax;
+  const path=a=>a.map((y,i)=>(i?'L':'M')+X(xs[i]).toFixed(1)+' '+Y(y).toFixed(1)).join(' ');
+  const sx=Math.min(580,Math.max(20,X(S)));
+  $('chart').innerHTML=`<line x1="20" y1="225" x2="580" y2="225" stroke="#e4e1ec"/>
+    <line x1="${X(K)}" y1="20" x2="${X(K)}" y2="225" stroke="#e4e1ec" stroke-dasharray="4 4"/><text x="${X(K)+4}" y="32" font-size="11" fill="#676477">K</text>
+    <path d="${path(cs)}" fill="none" stroke="#8f78d4" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+    <path d="${path(ps)}" fill="none" stroke="#9fc1ea" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+    <line x1="${sx}" y1="20" x2="${sx}" y2="225" stroke="#262433" stroke-width="1.5" vector-effect="non-scaling-stroke"/>`;
+}
+['S','K','T','r','sig'].forEach(k=>$(k).addEventListener('input',update)); update();
+</script>
+</body>
+</html>
