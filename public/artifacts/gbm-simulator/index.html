@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GBM Stock Price Simulator</title>
+<style>
+  :root { --bg:#F7F6FA; --card:#fff; --ink:#262433; --muted:#676477; --v:#B8A4E3; --l:#C8B9ED; --b:#C8DDF5; --p:#E7C9E9; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); }
+  main { max-width: 1040px; margin: 0 auto; padding: 24px 16px 40px; }
+  h1 { font-weight: 600; font-size: clamp(1.4rem, 3vw, 2rem); margin: 0 0 4px; letter-spacing: -0.02em; }
+  .sub { color: var(--muted); margin: 0 0 20px; font-size: .95rem; }
+  .eq { font-family: Georgia, serif; font-style: italic; }
+  .grid { display: grid; grid-template-columns: 280px 1fr; gap: 16px; }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border-radius: 18px; padding: 18px; box-shadow: 0 1px 0 rgba(38,36,51,.04), 0 10px 30px -18px rgba(38,36,51,.25); }
+  label { display: block; font-size: .8rem; color: var(--muted); margin: 12px 0 4px; }
+  label b { color: var(--ink); font-weight: 600; float: right; font-variant-numeric: tabular-nums; }
+  input[type=range] { width: 100%; accent-color: #8f78d4; }
+  button { margin-top: 16px; width: 100%; border: 0; border-radius: 999px; padding: 11px; background: var(--ink); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+  button:hover { background: #3a3750; }
+  canvas { width: 100%; height: 360px; display: block; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; }
+  @media (max-width: 520px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+  .stat { background: var(--bg); border-radius: 12px; padding: 10px 12px; }
+  .stat span { display:block; font-size: .72rem; color: var(--muted); }
+  .stat strong { font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+  .note { font-size: .8rem; color: var(--muted); margin-top: 14px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<main>
+  <h1>GBM Stock Price Simulator</h1>
+  <p class="sub">Monte Carlo paths of <span class="eq">dS = μS dt + σS dW</span> — exact discretisation <span class="eq">S<sub>t+Δt</sub> = S<sub>t</sub>·exp((μ − σ²/2)Δt + σ√Δt·Z)</span></p>
+  <div class="grid">
+    <section class="card" aria-label="Parameters">
+      <label for="s0">Initial price S₀ <b id="s0v"></b></label><input id="s0" type="range" min="10" max="500" step="5" value="100" />
+      <label for="mu">Drift μ (annual) <b id="muv"></b></label><input id="mu" type="range" min="-0.3" max="0.5" step="0.01" value="0.08" />
+      <label for="sig">Volatility σ (annual) <b id="sigv"></b></label><input id="sig" type="range" min="0.05" max="0.9" step="0.01" value="0.25" />
+      <label for="T">Horizon T (years) <b id="Tv"></b></label><input id="T" type="range" min="0.25" max="5" step="0.25" value="1" />
+      <label for="n">Number of paths <b id="nv"></b></label><input id="n" type="range" min="10" max="500" step="10" value="150" />
+      <button id="run" type="button">Simulate again</button>
+    </section>
+    <section class="card" aria-label="Simulation">
+      <canvas id="c" role="img" aria-label="Simulated price paths"></canvas>
+      <div class="stats">
+        <div class="stat"><span>Mean S<sub>T</sub></span><strong id="mean">–</strong></div>
+        <div class="stat"><span>Theory E[S<sub>T</sub>] = S₀e<sup>μT</sup></span><strong id="theory">–</strong></div>
+        <div class="stat"><span>5th percentile</span><strong id="p5">–</strong></div>
+        <div class="stat"><span>95th percentile</span><strong id="p95">–</strong></div>
+      </div>
+      <p class="note">Each line is one possible future. The shaded band is the 5–95% range at every time step; the dark line is the median. Increase σ and watch the band fan out.</p>
+    </section>
+  </div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const ids = ['s0','mu','sig','T','n'];
+const fmt = { s0: v => v, mu: v => (v*100).toFixed(0)+'%', sig: v => (v*100).toFixed(0)+'%', T: v => v+'y', n: v => v };
+function randn() { let u=0,v=0; while(!u) u=Math.random(); while(!v) v=Math.random(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v); }
+function q(sorted, p) { const i=(sorted.length-1)*p, lo=Math.floor(i), hi=Math.ceil(i); return sorted[lo]+(sorted[hi]-sorted[lo])*(i-lo); }
+function run() {
+  const P = Object.fromEntries(ids.map(k => [k, parseFloat($(k).value)]));
+  ids.forEach(k => $(k+'v').textContent = fmt[k](P[k]));
+  const steps = 200, dt = P.T/steps, drift=(P.mu-P.sig*P.sig/2)*dt, vol=P.sig*Math.sqrt(dt);
+  const paths = [];
+  for (let i=0;i<P.n;i++){ const a=new Float64Array(steps+1); a[0]=P.s0; for(let t=1;t<=steps;t++) a[t]=a[t-1]*Math.exp(drift+vol*randn()); paths.push(a); }
+  const lo=[],hi=[],md=[];
+  for (let t=0;t<=steps;t++){ const col=paths.map(p=>p[t]).sort((a,b)=>a-b); lo.push(q(col,.05)); hi.push(q(col,.95)); md.push(q(col,.5)); }
+  const c=$('c'), dpr=window.devicePixelRatio||1, W=c.clientWidth, H=c.clientHeight;
+  c.width=W*dpr; c.height=H*dpr; const g=c.getContext('2d'); g.scale(dpr,dpr); g.clearRect(0,0,W,H);
+  let ymax=Math.max(...hi)*1.15, ymin=Math.min(...lo)*0.85;
+  const pad={l:44,r:10,t:10,b:24}, X=t=>pad.l+(W-pad.l-pad.r)*t/steps, Y=v=>pad.t+(H-pad.t-pad.b)*(1-(v-ymin)/(ymax-ymin));
+  g.font='11px system-ui'; g.fillStyle='#676477'; g.strokeStyle='rgba(38,36,51,.08)';
+  for(let k=0;k<=4;k++){ const v=ymin+(ymax-ymin)*k/4, y=Y(v); g.beginPath(); g.moveTo(pad.l,y); g.lineTo(W-pad.r,y); g.stroke(); g.fillText(v.toFixed(0),4,y+4); }
+  g.fillText('0', pad.l, H-6); g.fillText(P.T+'y', W-pad.r-22, H-6);
+  g.beginPath(); for(let t=0;t<=steps;t++) g.lineTo(X(t),Y(hi[t])); for(let t=steps;t>=0;t--) g.lineTo(X(t),Y(lo[t])); g.closePath(); g.fillStyle='rgba(200,185,237,.35)'; g.fill();
+  const cols=['rgba(184,164,227,.45)','rgba(200,221,245,.7)','rgba(231,201,233,.6)'];
+  paths.forEach((p,i)=>{ g.beginPath(); g.strokeStyle=cols[i%3]; g.lineWidth=1; for(let t=0;t<=steps;t++){ const y=Math.max(pad.t,Math.min(H-pad.b,Y(p[t]))); t?g.lineTo(X(t),y):g.moveTo(X(t),y);} g.stroke(); });
+  g.beginPath(); g.strokeStyle='#262433'; g.lineWidth=2; md.forEach((v,t)=>t?g.lineTo(X(t),Y(v)):g.moveTo(X(t),Y(v))); g.stroke();
+  const fin=paths.map(p=>p[steps]).sort((a,b)=>a-b), mean=fin.reduce((s,v)=>s+v,0)/fin.length;
+  $('mean').textContent=mean.toFixed(2); $('theory').textContent=(P.s0*Math.exp(P.mu*P.T)).toFixed(2);
+  $('p5').textContent=q(fin,.05).toFixed(2); $('p95').textContent=q(fin,.95).toFixed(2);
+}
+ids.forEach(k => $(k).addEventListener('input', run));
+$('run').addEventListener('click', run);
+window.addEventListener('resize', run);
+run();
+</script>
+</body>
+</html>
