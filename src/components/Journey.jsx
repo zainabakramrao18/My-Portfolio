@@ -1,10 +1,11 @@
 import { motion, useScroll, useSpring } from 'framer-motion'
 import { useRef } from 'react'
-import { GraduationCap, Briefcase, Lightbulb, Users, Flag } from 'lucide-react'
+import { GraduationCap, Briefcase, Lightbulb, Users, Flag, Rocket } from 'lucide-react'
 import SectionHeading from './SectionHeading'
 import { journey } from '../data/journey'
 
-const icons = { education: GraduationCap, experience: Briefcase, learning: Lightbulb, community: Users, milestone: Flag }
+const icons = { education: GraduationCap, experience: Briefcase, learning: Lightbulb, community: Users, milestone: Flag, project: Rocket }
+const labels = { education: 'Education', experience: 'Experience', learning: 'Exploration', community: 'Community', milestone: 'Milestone', project: 'Project' }
 
 export default function Journey() {
   const ref = useRef(null)
@@ -15,7 +16,7 @@ export default function Journey() {
     <section id="journey" className="section overflow-hidden" aria-labelledby="journey-title">
       <div className="page">
         <SectionHeading id="journey-title" eyebrow="Journey" title="A path of" accent="curiosity and building.">
-          Milestones from my degree, projects and community work. Dates appear only where I can confirm them.
+          Milestones across technical exploration, projects, industry exposure and community work.
         </SectionHeading>
 
         <ol ref={ref} className="relative ml-3 sm:ml-0">
@@ -38,7 +39,11 @@ export default function Journey() {
                   transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
                   className={`card p-6 ${right ? 'sm:col-start-2' : 'sm:col-start-1 sm:text-right'}`}
                 >
-                  {item.date && <p className="font-display text-sm font-semibold text-[var(--accent-strong)]">{item.date}</p>}
+                  <p className={`flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] ${right ? '' : 'sm:justify-end'}`}>
+                    {item.date && <span className="font-display text-sm normal-case tracking-normal text-[var(--accent-strong)]">{item.date}</span>}
+                    {item.date && <span className="text-ink/20" aria-hidden>·</span>}
+                    <span className="text-muted">{labels[item.kind] || item.kind}</span>
+                  </p>
                   <h3 className="mt-1 text-lg font-semibold">{item.title}</h3>
                   <p className="text-sm font-medium text-muted">{item.place}</p>
                   <p className="mt-3 text-sm leading-relaxed text-muted">{item.text}</p>

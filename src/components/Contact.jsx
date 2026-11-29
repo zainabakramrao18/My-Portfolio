@@ -33,7 +33,7 @@ export default function Contact() {
       <div className="pointer-events-none absolute -bottom-40 left-1/2 h-[30rem] w-[50rem] -translate-x-1/2 rounded-full bg-gradient-to-r from-blush/50 via-lavender/50 to-sky/60 blur-3xl" aria-hidden />
       <div className="page relative">
         <SectionHeading id="contact-title" eyebrow="Contact" title="Let’s build" accent="something together.">
-          Open to internships, research collaborations, project ideas and conversations about AI and mathematics.
+          Open to collaborations, internships, research opportunities and conversations about AI, data and mathematical problem-solving.
         </SectionHeading>
 
         <div className="grid gap-8 lg:grid-cols-[1fr_1.2fr]">

@@ -9,13 +9,13 @@ export const profile = {
   greeting: 'Hello,',
   // Rotating headline in the hero
   roles: [
-    'Mathematics Student',
-    'AI & Data Science Explorer',
-    'Developer & Builder',
-    'Mathematical Research Enthusiast',
+    'AI & Software Developer',
+    'Mathematical Modeler',
+    'AI & Automation Builder',
+    'Data-Driven Problem Solver',
   ],
   intro:
-    'A mathematics student at Bahauddin Zakariya University, Multan, exploring AI, data science, software development and mathematical modeling. I learn by experimenting — turning abstract ideas into things that actually run.',
+    'I explore the intersection of mathematics, artificial intelligence and software development, transforming analytical ideas into practical digital solutions. From machine learning and data analytics to intelligent automation and application development, I build, experiment and evolve through technology.',
   fuel: 'Fuelled by problem-solving, clean code, sketching and creative business ideas.',
 
   university: 'Bahauddin Zakariya University (BZU), Multan',
@@ -30,22 +30,20 @@ export const profile = {
   // Put your CV at public/resume.pdf and set: resumeUrl: 'resume.pdf'
   resumeUrl: null,
 
-  // Original "About" text from the first portfolio — preserved verbatim.
+  // About section. First paragraph is the lead; the last one is shown as a closing quote.
   about: [
-    "I'm a mathematics student with a passion for solving real-world problems through logical thinking and data-driven insights. With a strong foundation in calculus, statistics, and algebra, I enjoy turning abstract ideas into practical solutions.",
-    "Beyond numbers, I'm interested in programming, analytics, and continuous learning. I've been exploring tools like Python, Excel, and GitHub to bridge the gap between mathematics and modern technology.",
-    "Whether it's through clean code, data visualization, or mathematical modeling, I love finding elegant solutions to complex problems. When I'm not crunching numbers, I enjoy reading, sketching, and exploring creative business ideas.",
-    'I am also exploring Agentic AI systems, building intelligent agents that can reason, retrieve information, and perform multi-step tasks autonomously.',
+    "I'm interested in the intersection of mathematics, artificial intelligence and software development, where analytical thinking meets practical innovation. My work revolves around exploring complex ideas, understanding real-world problems and transforming them into functional, technology-driven solutions.",
+    'With a foundation in mathematical reasoning and an evolving technical skill set, I explore machine learning, data analytics, intelligent automation and AI-powered applications. I enjoy experimenting with emerging technologies, developing prototypes and understanding the systems that make modern software work.',
+    'From predictive models and data-driven dashboards to AI agents and interactive applications, I approach projects as opportunities to bridge theory and implementation. My goal is to develop solutions that are not only technically meaningful but also useful, scalable and thoughtfully designed.',
+    'I believe the future belongs to those who can connect disciplines, think critically and build beyond conventional boundaries.',
   ],
 
-  // Short facets shown as cards in About
+  // Focus cards in About. `icon` = a Lucide icon name registered in components/About.jsx
   focus: [
-    { title: 'Mathematics', text: 'Calculus, statistics, algebra and mathematical modeling — the foundation for everything else.' },
-    { title: 'AI & Agents', text: 'Agentic systems with LangChain and LangGraph, RAG pipelines and automation with n8n and Zapier.' },
-    { title: 'Data Science', text: 'Machine learning on real business problems, like stockout risk prediction for FMCG inventory.' },
-    { title: 'Building', text: 'Python apps, web interfaces and small tools — learning by shipping working prototypes.' },
+    { title: 'Mathematical Modeling', icon: 'Sigma', text: 'Applying mathematical reasoning, quantitative methods and analytical techniques to complex problems.' },
+    { title: 'Artificial Intelligence', icon: 'BrainCircuit', text: 'Exploring machine learning, RAG architectures, intelligent agents and AI-driven applications.' },
+    { title: 'Data & Analytics', icon: 'BarChart3', text: 'Transforming data into insights through analysis, visualization, predictive modeling and decision support.' },
+    { title: 'Software & Automation', icon: 'Workflow', text: 'Developing applications, integrating APIs and building automated workflows and digital solutions.' },
   ],
-  approach:
-    'I learn project-first: pick a real problem, build a working version, break it, fix it, and write down what I learned.',
   interests: ['Agentic AI', 'Financial mathematics', 'Data-driven decision making', 'AI products & automation', 'Research'],
 }

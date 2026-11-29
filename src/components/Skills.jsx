@@ -11,7 +11,7 @@ export default function Skills() {
     <section id="skills" className="section bg-mist" aria-labelledby="skills-title">
       <div className="page">
         <SectionHeading id="skills-title" eyebrow="Skills" title="What I work with," accent="grouped honestly.">
-          Skills from my coursework and the projects on this site. No percentage bars: I’d rather show the work.
+          Skills grounded in mathematical foundations and the projects on this site. No percentage bars: the work speaks for itself.
         </SectionHeading>
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

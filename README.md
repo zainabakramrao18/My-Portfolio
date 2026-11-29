@@ -1,6 +1,6 @@
 # Zainab Akram Rao — Portfolio
 
-A light, pastel, animated student portfolio built with **React + Vite + Tailwind CSS + Framer Motion + Lucide**.
+A light, pastel, animated portfolio built with **React + Vite + Tailwind CSS + Framer Motion + Lucide**.
 Live: https://zainabakramrao18.github.io/My-Portfolio/
 
 - Signature animated organic blob in the hero (pure CSS, no 3D library)

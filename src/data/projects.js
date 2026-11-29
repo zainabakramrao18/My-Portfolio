@@ -37,7 +37,7 @@ export const projects = [
   // ── Machine learning & data science ─────────────────────────
   {
     id: 'smart-stock-ai',
-    title: 'Smart Stock AI',
+    title: 'SmartStock AI',
     subtitle: 'Decision-tree stockout risk prediction for FMCG inventory',
     category: 'Machine Learning',
     status: 'In progress',
