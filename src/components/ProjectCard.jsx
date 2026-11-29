@@ -1,8 +1,8 @@
 import { motion } from 'framer-motion'
-import { ArrowUpRight, Github, Sparkles, BrainCircuit, BarChart3, Sigma, Code2, Workflow, FlaskConical } from 'lucide-react'
+import { ArrowUpRight, ExternalLink, Github, Sparkles, BrainCircuit, BarChart3, Sigma, Code2, Workflow, FlaskConical } from 'lucide-react'
 import { asset, coverFor, statusTone } from '../lib/utils'
 
-const catIcon = { AI: Sparkles, 'Machine Learning': BrainCircuit, 'Data Science': BarChart3, Mathematics: Sigma, 'Software Development': Code2, Automation: Workflow, Research: FlaskConical }
+const catIcon = { 'Web Development': Code2, AI: Sparkles, 'Machine Learning': BrainCircuit, 'Data Science': BarChart3, Mathematics: Sigma, 'Software Development': Code2, Automation: Workflow, Research: FlaskConical }
 
 export default function ProjectCard({ project, onOpen }) {
   const p = project
@@ -48,8 +48,13 @@ export default function ProjectCard({ project, onOpen }) {
           <button onClick={() => onOpen(p)} className="btn btn-primary px-4 py-2.5 text-[13px]">
             View details <ArrowUpRight size={14} />
           </button>
+          {p.liveUrl && (
+            <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" className="btn btn-ghost px-3 py-2.5" aria-label={`${p.title} live demo (opens in a new tab)`} title="Live demo">
+              <ExternalLink size={16} />
+            </a>
+          )}
           {p.githubUrl && (
-            <a href={p.githubUrl} target="_blank" rel="noopener noreferrer" className="btn btn-ghost px-3 py-2.5" aria-label={`${p.title} on GitHub`}>
+            <a href={p.githubUrl} target="_blank" rel="noopener noreferrer" className="btn btn-ghost px-3 py-2.5" aria-label={`${p.title} on GitHub (opens in a new tab)`} title="Source on GitHub">
               <Github size={16} />
             </a>
           )}

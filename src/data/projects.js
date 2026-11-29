@@ -26,6 +26,7 @@ export const PROJECT_CATEGORIES = [
   'Machine Learning',
   'Data Science',
   'Mathematics',
+  'Web Development',
   'Software Development',
   'Automation',
   'Research',
@@ -121,16 +122,59 @@ export const projects = [
   // ── Web & software development ──────────────────────────────
   {
     id: 'zgdc-caspam-website',
-    title: 'ZGDC CASPAM Chapter Website',
-    subtitle: 'Zakariyan Google Developer Club, BZU',
-    category: 'Software Development',
-    status: 'In progress',
+    title: 'Zakariyan Google Developer Club — CASPAM Chapter',
+    subtitle: 'Community Platform',
+    category: 'Web Development',
+    status: 'Live',
     featured: true,
+    thumbnail: 'images/projects/zgdc-caspam.jpg', // screenshot from the project repository
+    liveUrl: 'https://zgdccaspamchapter.vercel.app/',
+    // Verified: this repository's README links to the live site above.
+    githubUrl: 'https://github.com/msa989/ZGDC-CASPAM-Chapter',
     description:
-      'Website for the CASPAM chapter of the Zakariyan Google Developer Club, with a futuristic blue-and-cyan identity and dark/light modes.',
-    problem: 'The chapter needed one place to present its events, activities and team.',
-    solution: 'A React + TypeScript site with sections for events, activities, team, gallery and a join call-to-action.',
-    tech: ['React', 'TypeScript', 'Tailwind CSS', 'Lucide'],
+      'A community-focused website developed for the Zakariyan Google Developer Club, CASPAM Chapter, showcasing the community, its activities, events, opportunities and resources while providing a digital platform for student engagement and technology initiatives.',
+    problem: 'The chapter needed a single digital home for its community, activities, events, opportunities and resources.',
+    solution: 'A responsive multi-page website with pages for the club, its members, events, notes and contact, supporting light and dark colour schemes.',
+    tech: ['React', 'Vite', 'Tailwind CSS', 'Firebase', 'GSAP', 'Three.js'],
+    highlights: ['Deployed on Vercel', 'Searchable members directory', 'Events and notes pages'],
+  },
+  {
+    id: 'codemeet-2025',
+    title: 'CodeMeet 2025',
+    subtitle: 'Event Platform · Agentic AI seminar',
+    category: 'Web Development',
+    status: 'Live',
+    thumbnail: 'images/projects/codemeet-2025.jpg', // rendered from the deployed source
+    liveUrl: 'https://code-meet-2025.vercel.app/',
+    // Verified: the live site loads its assets from this repository.
+    githubUrl: 'https://github.com/rebiyamalik/CODE-MEET-2025',
+    description:
+      'A web-based platform designed for the CodeMeet initiative, providing a digital experience for the event through an engaging interface, structured content and modern web design.',
+    problem: 'A hands-on Agentic AI seminar at CASPAM, BZU needed one place for event details, registration and session material.',
+    solution: 'A static multi-page site with event details, registration steps, a downloadable event PDF and a page for each session topic.',
+    tech: ['HTML', 'CSS', 'JavaScript'],
+    highlights: [
+      'Team project — the site credits Zainab Akram Rao as a teammate',
+      'Session pages for Cline, Git & VS Code, GitHub Copilot and a Q&A helpdesk',
+      'Deployed on Vercel',
+    ],
+  },
+  {
+    id: 'daily-brew',
+    title: 'InCoffee — Daily Brew',
+    subtitle: 'UI/UX Design · café website',
+    category: 'Web Development',
+    status: 'Live',
+    artifactId: 'daily-brew',
+    liveUrl: 'https://zikra48.github.io/daily-brew/',
+    // Verified: the live site is published from this repository, which merged Zainab's pull request #2.
+    githubUrl: 'https://github.com/zikra48/daily-brew',
+    description:
+      'A coffee-themed web experience designed to combine an engaging visual interface with a modern digital café concept, demonstrating web design, frontend development and the creation of interactive web experiences.',
+    problem: 'A café concept needs a warm, inviting online presence that makes visitors want to visit.',
+    solution: 'A multi-page site with home, menu, about, contact and book-a-table pages.',
+    tech: ['HTML', 'CSS'],
+    highlights: ['Hosted on GitHub Pages', 'Contributed via pull request #2', `My copy of the code: github.com/zainabakramrao18/daily-brew`],
   },
   {
     id: 'sessional-exam-website',
@@ -153,19 +197,6 @@ export const projects = [
     problem: 'Banking operations involve many linked actions that must stay consistent.',
     solution: 'A JavaScript interface that manages accounts, transactions and loan records with validation and notifications.',
     tech: ['HTML', 'CSS', 'JavaScript'],
-  },
-  {
-    id: 'daily-brew',
-    title: 'Daily Brew',
-    subtitle: 'Café website',
-    category: 'Software Development',
-    status: 'Completed',
-    artifactId: 'daily-brew',
-    githubUrl: `${GH}/daily-brew`,
-    description: 'A multi-page website for a coffee shop: home, menu, about, contact and table booking.',
-    problem: 'A small café needs a simple, warm online presence.',
-    solution: 'A static multi-page site with a hero, navigation and a book-a-table form.',
-    tech: ['HTML', 'CSS'],
   },
   {
     id: 'house-device-system',

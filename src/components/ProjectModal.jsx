@@ -52,13 +52,13 @@ export default function ProjectModal({ project: p, onClose, onOpenArtifact }) {
 
         <div className="mt-10 flex flex-wrap gap-3">
           {p.artifactId && (
-            <button onClick={() => onOpenArtifact(p.artifactId)} className="btn btn-primary"><Play size={15} /> Try it live</button>
+            <button onClick={() => onOpenArtifact(p.artifactId)} className="btn btn-primary"><Play size={15} /> Open in viewer</button>
           )}
           {p.githubUrl && (
             <a href={p.githubUrl} target="_blank" rel="noopener noreferrer" className="btn btn-ghost"><Github size={16} /> Source on GitHub</a>
           )}
           {p.liveUrl && (
-            <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" className="btn btn-ghost"><ExternalLink size={16} /> Live site</a>
+            <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" className="btn btn-ghost"><ExternalLink size={16} /> Live demo</a>
           )}
           {!p.artifactId && !p.githubUrl && !p.liveUrl && <p className="text-sm text-muted">Source and demo links will be added soon.</p>}
         </div>
